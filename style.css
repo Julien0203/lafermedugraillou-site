@@ -2891,3 +2891,93 @@ h1, h2, h3, h4 {
   .art-compar th, .art-compar td { padding-left: 18px; padding-right: 18px; }
   .art-citation { padding-left: 18px; margin-left: 0; }
 }
+
+/* ==========================================================================
+   34. FRISE INTERACTIVE — « frise- »  (dossier race Aubrac)
+   ========================================================================== */
+
+.frise-graph { margin: 20px 0 0; padding: 0 24px; }
+.frise-graph svg { width: 100%; height: auto; display: block; overflow: visible; }
+.frise-graph figcaption {
+  font-size: .76rem; line-height: 1.55; color: var(--texte-lt);
+  margin-top: 12px; padding-bottom: 4px; text-align: left; font-style: normal;
+}
+
+.frise-grille line { stroke: var(--creme-dk); stroke-width: 1; }
+.frise-grille line:first-child { stroke: rgba(var(--noir-rgb), .28); }
+
+.frise-ylab text,
+.frise-xlab text {
+  font-family: var(--f-body); font-size: 12.5px; fill: var(--texte-lt);
+}
+.frise-ylab text { text-anchor: end; }
+.frise-xlab text { text-anchor: middle; }
+.frise-xlab text.frise-xlab--j { fill: var(--or-txt); font-size: 11.5px; }
+
+.frise-courbe {
+  fill: none; stroke: var(--rouge-lt); stroke-width: 2.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.frise-courbe--trou { stroke-dasharray: 5 6; stroke-width: 2; opacity: .55; }
+
+.frise-note {
+  font-family: var(--f-body); font-size: 11.5px; fill: var(--texte-lt);
+  text-anchor: middle; font-style: italic;
+}
+
+.frise-jalon line { stroke: var(--or); stroke-width: 2; }
+
+.frise-pts circle {
+  fill: var(--blanc); stroke: var(--rouge-lt); stroke-width: 2.5;
+  transition: r .18s ease, fill .18s ease;
+}
+.frise-pts circle[data-actif] { fill: var(--rouge); stroke: var(--rouge); r: 7.5; }
+
+.frise-onglets {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 20px 24px 0;
+}
+.frise-onglets button {
+  font-family: var(--f-body); font-size: .84rem; font-weight: 700;
+  padding: 9px 14px; min-height: 40px;
+  border: 1px solid var(--creme-dk); border-radius: 999px;
+  background: var(--creme); color: var(--texte-lt);
+  cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.frise-onglets button:hover { border-color: var(--or); color: var(--texte); }
+.frise-onglets button[aria-selected="true"] {
+  background: var(--rouge); border-color: var(--rouge); color: var(--creme);
+}
+
+.frise-panneaux { padding: 18px 24px 24px; }
+.frise-panneaux [role="tabpanel"] { outline-offset: 4px; }
+.frise-panneaux [role="tabpanel"][hidden] { display: none; }
+
+.frise-chiffre {
+  font-family: var(--f-head); font-size: clamp(2rem, 7vw, 2.6rem);
+  line-height: 1.05; color: var(--rouge); margin: 0 0 2px;
+}
+.frise-chiffre span {
+  font-family: var(--f-body); font-size: .9rem; font-weight: 600;
+  color: var(--texte-lt); letter-spacing: 0;
+}
+.frise-chiffre--rep { font-size: clamp(1.4rem, 5vw, 1.75rem); color: var(--or-txt); }
+
+.frise-titre {
+  font-family: var(--f-body); font-size: .74rem; font-weight: 900;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--texte); margin: 8px 0 8px;
+}
+.frise-panneaux p:last-child {
+  font-size: .95rem; line-height: 1.68; color: var(--texte-lt); margin: 0;
+}
+
+@media (max-width: 479.98px) {
+  .frise-graph, .frise-onglets, .frise-panneaux { padding-left: 18px; padding-right: 18px; }
+  .frise-onglets { gap: 6px; }
+  .frise-onglets button { font-size: .8rem; padding: 8px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frise-pts circle, .frise-onglets button { transition: none; }
+}
