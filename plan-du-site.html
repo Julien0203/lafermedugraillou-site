@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="apple-touch-icon" href="images/favicon-180.png">
-  <link rel="stylesheet" href="style.css?v=524da4e9">
+  <link rel="stylesheet" href="style.css?v=1a0f4e49">
 
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -258,6 +258,18 @@
               <span class="plan-desc">L'ensemble des dossiers, classés par sujet.</span>
             </li>
             <li class="plan-item">
+              <a href="blog/race-aubrac-histoire.html">L’histoire d’une race qu’on a failli perdre</a>
+              <span class="plan-desc">De 274 000 vaches à 56 000, puis le retour : la race Aubrac est la seule grande race allaitante française qui progresse.</span>
+            </li>
+            <li class="plan-item">
+              <a href="blog/transhumance-aubrac-cantal.html">La transhumance de l’Aubrac</a>
+              <span class="plan-desc">La règle des dates, le sens du harnachement, et où aller voir la montée en estive.</span>
+            </li>
+            <li class="plan-item">
+              <a href="blog/conserver-charcuterie-seche.html">Conserver la charcuterie sans l’abîmer</a>
+              <span class="plan-desc">Pourquoi le réfrigérateur lui fait du mal, ce qu’est la pellicule blanche, et comment rattraper une pièce trop dure.</span>
+            </li>
+            <li class="plan-item">
               <a href="blog/saucisson-boeuf-aubrac.html">Le saucisson de bœuf Aubrac, et pourquoi il est si rare</a>
               <span class="plan-desc">L'histoire des fermes et la technique du gras expliquent pourquoi la charcuterie du Cantal est presque toujours au porc.</span>
             </li>
@@ -448,8 +460,10 @@
     }
     const bar = document.querySelector('.scroll-progress');
     window.addEventListener('scroll', () => {
-      const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
-      bar.style.transform = `scaleX(${pct})`;
+      if (bar) {
+        const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+        bar.style.transform = `scaleX(${pct})`;
+      }
       document.getElementById('site-header').classList.toggle('is-scrolled', window.scrollY > 60);
     }, { passive: true });
     const toggle = document.getElementById('nav-toggle');

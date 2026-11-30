@@ -2981,3 +2981,212 @@ h1, h2, h3, h4 {
 @media (prefers-reduced-motion: reduce) {
   .frise-pts circle, .frise-onglets button { transition: none; }
 }
+
+/* ==========================================================================
+   35. CALENDRIER DE L'ANNÉE — « cal- »  (dossier transhumance)
+       + encadré d'alerte et utilitaire lecteur d'écran
+   ========================================================================== */
+
+.u-lecteur {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ── Encadré d'avertissement ──────────────────────── */
+.art-encadre {
+  margin: 36px 0;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--creme);
+  border: 1px solid var(--creme-dk);
+}
+.art-encadre--alerte {
+  background: rgba(123, 21, 23, .045);
+  border-color: rgba(123, 21, 23, .22);
+  border-left: 3px solid var(--rouge);
+}
+.art-encadre-titre {
+  font-size: .74rem; font-weight: 900; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--rouge);
+  margin: 0 0 10px;
+}
+.art-encadre p:last-child { margin: 0; font-size: .95rem; line-height: 1.7; }
+
+/* ── Légende des lieux ────────────────────────────── */
+.cal-legende {
+  display: flex; flex-wrap: wrap; gap: 8px 20px;
+  list-style: none; padding: 18px 24px 0; margin: 0;
+}
+.cal-legende li {
+  display: flex; align-items: center; gap: 8px;
+  font-size: .82rem; color: var(--texte-lt);
+}
+.cal-pastille {
+  width: 13px; height: 13px; border-radius: 4px; flex-shrink: 0;
+  border: 1px solid rgba(var(--noir-rgb), .14);
+}
+[data-lieu="etable"] .cal-pastille { background: var(--creme-dk); }
+[data-lieu="pres"]   .cal-pastille { background: var(--or-lt); }
+[data-lieu="estive"] .cal-pastille { background: rgba(123, 21, 23, .30); }
+
+/* ── La bande des douze mois ──────────────────────── */
+.cal-bande {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px; padding: 16px 24px 0;
+}
+@media (min-width: 620px) { .cal-bande { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; } }
+
+.cal-bande button {
+  position: relative; min-width: 0;
+  min-height: 52px; padding: 12px 2px 10px;
+  border: 1px solid var(--creme-dk); border-top-width: 4px;
+  border-radius: 8px; cursor: pointer;
+  background: var(--blanc); color: var(--texte-lt);
+  font-family: var(--f-body); font-size: .9rem; font-weight: 700;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.cal-bande button[data-lieu="etable"] { border-top-color: var(--creme-dk); background: rgba(240, 229, 212, .45); }
+.cal-bande button[data-lieu="pres"]   { border-top-color: var(--or);    background: rgba(235, 211, 163, .40); }
+.cal-bande button[data-lieu="estive"] { border-top-color: var(--rouge); background: rgba(123, 21, 23, .07); }
+.cal-bande button:hover { color: var(--texte); border-left-color: var(--or); border-right-color: var(--or); }
+.cal-bande button[aria-selected="true"] {
+  background: var(--noir); color: var(--creme);
+  border-left-color: var(--noir); border-right-color: var(--noir); border-bottom-color: var(--noir);
+}
+.cal-ini { display: block; font-size: .82rem; line-height: 1; letter-spacing: .01em; }
+@media (min-width: 620px) { .cal-ini { font-size: .8rem; } }
+
+/* ── Le panneau du mois ───────────────────────────── */
+.cal-panneaux { padding: 20px 24px 24px; }
+.cal-panneaux [role="tabpanel"][hidden] { display: none; }
+.cal-panneaux [role="tabpanel"] { outline-offset: 4px; }
+
+.cal-entete {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+  padding-bottom: 14px; margin-bottom: 16px;
+  border-bottom: 1px solid var(--creme-dk);
+}
+.cal-mois {
+  font-family: var(--f-head); font-size: clamp(1.5rem, 5.5vw, 1.95rem);
+  line-height: 1.1; color: var(--texte);
+}
+.cal-lieu {
+  font-size: .72rem; font-weight: 900; letter-spacing: .13em;
+  text-transform: uppercase; padding: 5px 11px; border-radius: 999px;
+}
+[data-lieu="etable"] > .cal-entete .cal-lieu { background: var(--creme-dk); color: var(--texte); }
+[data-lieu="pres"]   > .cal-entete .cal-lieu { background: var(--or);       color: var(--noir); }
+[data-lieu="estive"] > .cal-entete .cal-lieu { background: var(--rouge);    color: var(--creme); }
+
+.cal-bloc {
+  font-size: .95rem; line-height: 1.7; color: var(--texte-lt);
+  margin: 0 0 14px;
+}
+.cal-bloc:last-child { margin-bottom: 0; }
+.cal-etiq {
+  display: block; font-size: .68rem; font-weight: 900; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--or-txt); margin-bottom: 4px;
+}
+
+@media (max-width: 479.98px) {
+  .cal-legende, .cal-bande, .cal-panneaux { padding-left: 18px; padding-right: 18px; }
+  .art-encadre { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-bande button { transition: none; }
+}
+
+/* ==========================================================================
+   36. DIAGNOSTIC DE CONSERVATION — « diag- »  (dossier conservation)
+   ========================================================================== */
+
+.diag-filtres {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 18px 24px 0;
+}
+.diag-filtres button {
+  font-family: var(--f-body); font-size: .82rem; font-weight: 700;
+  padding: 9px 14px; min-height: 40px;
+  border: 1px solid var(--creme-dk); border-radius: 999px;
+  background: var(--creme); color: var(--texte-lt); cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.diag-filtres button:hover { border-color: var(--or); color: var(--texte); }
+.diag-filtres button[aria-pressed="true"] {
+  background: var(--noir); border-color: var(--noir); color: var(--creme);
+}
+
+.diag-compte {
+  padding: 12px 24px 0; margin: 0;
+  font-size: .8rem; color: var(--texte-lt);
+}
+.diag-compte:empty { display: none; }
+
+.diag-liste { padding: 14px 24px 0; display: grid; gap: 8px; }
+
+.diag-cas {
+  border: 1px solid var(--creme-dk);
+  border-radius: var(--radius);
+  background: var(--blanc);
+  overflow: hidden;
+}
+.diag-cas[hidden] { display: none; }
+.diag-cas > summary {
+  list-style: none; cursor: pointer;
+  display: grid; grid-template-columns: 1fr; gap: 8px;
+  padding: 14px 16px;
+  transition: background .18s ease;
+}
+.diag-cas > summary::-webkit-details-marker { display: none; }
+.diag-cas > summary:hover { background: var(--creme); }
+@media (min-width: 680px) {
+  .diag-cas > summary { grid-template-columns: 162px 1fr; align-items: baseline; gap: 16px; }
+}
+
+.diag-verdict {
+  justify-self: start;
+  font-size: .68rem; font-weight: 900; letter-spacing: .12em;
+  text-transform: uppercase; padding: 5px 11px; border-radius: 999px;
+  white-space: nowrap;
+}
+[data-niveau="ok"]       .diag-verdict { background: var(--creme-dk); color: var(--texte); }
+[data-niveau="corriger"] .diag-verdict { background: var(--or);       color: var(--noir); }
+[data-niveau="stop"]     .diag-verdict { background: var(--rouge);    color: var(--creme); }
+
+.diag-sympt {
+  font-size: .98rem; font-weight: 600; line-height: 1.5; color: var(--texte);
+  position: relative; padding-right: 26px;
+}
+.diag-sympt::after {
+  content: ""; position: absolute; right: 4px; top: .42em;
+  width: 8px; height: 8px;
+  border-right: 2px solid var(--or-txt); border-bottom: 2px solid var(--or-txt);
+  transform: rotate(45deg);
+  transition: transform .2s var(--ease);
+}
+.diag-cas[open] .diag-sympt::after { transform: rotate(-135deg); }
+
+.diag-rep {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--creme-dk);
+}
+@media (min-width: 680px) { .diag-rep { padding-left: 194px; } }
+.diag-rep p {
+  font-size: .94rem; line-height: 1.72; color: var(--texte-lt);
+  margin: 14px 0 0; max-width: 62ch;
+}
+
+.diag-pied {
+  padding: 18px 24px 24px; margin: 0;
+  font-size: .88rem; line-height: 1.65; color: var(--texte-lt);
+}
+.diag-pied a { color: var(--rouge); font-weight: 700; }
+
+@media (max-width: 479.98px) {
+  .diag-filtres, .diag-compte, .diag-liste, .diag-pied { padding-left: 18px; padding-right: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diag-filtres button, .diag-cas > summary, .diag-sympt::after { transition: none; }
+}
